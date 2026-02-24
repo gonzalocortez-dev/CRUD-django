@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+<main class="container py-5">
+    <section class="card card-body">
+    <h1> Django CRUD App </h1>
+<p>Bienvenido a nuestra plataforma, donde podrás gestionar tus datos de manera sencilla y eficiente. Aquí puedes crear, leer, actualizar y eliminar información con solo unos clics. Nuestro objetivo es ofrecerte una interfaz amigable y accesible para que puedas administrar tus recursos sin complicaciones. Explora nuestras funciones y aprovecha todas las herramientas que ponemos a tu disposición para facilitar tu trabajo diario. Mantente actualizado con las novedades y mejoras continuas. Gracias por confiar en nosotros y formar parte de nuestra comunidad. Empieza ahora a gestionar tus datos de forma rápida y segura.</p>
+</section>
+    <section class="card card-body">
+        <h2>¿Qué puedes hacer aquí?</h2>
+        <ul>
+            <li>Crear nuevas tareas</li>
+            <li>Ver tareas pendientes</li>
+            <li>Marcar tareas como completadas</li>
+            <li>Eliminar tareas</li>
+        </ul>
+    </section>
+    {% if user.is_authenticated %}
+    <section class="card card-body">
+        <h2>Acciones disponibles</h2>
+        <p>Como usuario autenticado, tienes acceso a todas las funcionalidades de la aplicación.</p>
+    </section>
+    {% else %}
+    <section class="card card-body">
+        <h2>Inicia sesión o regístrate</h2>
+        <p>Para acceder a todas las funcionalidades, por favor inicia sesión o regístrate.</p>
+        <div class="text-center">
+            <a class="btn btn-primary" href="/signin/"> iniciar sesion</a>
+            <a class="btn btn-primary" href="/signup/"> Registrarse</a>
+        </div>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}
